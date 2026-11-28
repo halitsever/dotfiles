@@ -47,24 +47,18 @@ Everything after that is plain zsh and would work without Oh My Zsh:
 export PATH="/opt/homebrew/bin:$PATH"
 alias reload="source ~/.zshrc"
 
-HISTSIZE=5000
-SAVEHIST=5000
-HISTFILE=~/.zsh_history
 setopt HIST_IGNORE_DUPS
 setopt SHARE_HISTORY
-
-autoload -Uz compinit
-compinit
 ```
 
-`export`, `alias`, `setopt` and `autoload` are zsh built-ins. The history variables are zsh's own.
+`export`, `alias` and `setopt` are zsh built-ins. History sizes and completion are not in that list: Oh My Zsh sets them up, as the next section shows.
 
 ## What Oh My Zsh sets for you
 
 Reading Oh My Zsh's source shows a few defaults that matter here:
 
-- **History.** Its `lib/history.zsh` raises `HISTSIZE` to 50000 and `SAVEHIST` to 10000 if they are lower, and turns on `share_history`, `hist_ignore_dups` and a few other options. This `.zshrc` sets both sizes back to 5000 afterwards, so its own values win.
-- **Completion.** `oh-my-zsh.sh` already runs `compinit`. The last two lines of this `.zshrc` run it a second time. That is harmless but repeats work at every start; with Oh My Zsh loaded, they can go.
+- **History.** Its `lib/history.zsh` raises `HISTSIZE` to 50000 and `SAVEHIST` to 10000 if they are lower, and turns on `share_history`, `hist_ignore_dups` and a few other options. This `.zshrc` keeps those sizes. Earlier versions set both back to 5000 afterwards.
+- **Completion.** `oh-my-zsh.sh` already runs `compinit`, so this `.zshrc` does not call it. Earlier versions ran it a second time at the end of the file, which repeated work at every start.
 - **Aliases.** The `git` plugin defines dozens of aliases. This file defines `ga`, `gc` and `gp` after Oh My Zsh loads, so its own versions replace the plugin's. The [aliases page](/aliases) has the table.
 
 ## What zsh gives you without the framework
@@ -82,8 +76,8 @@ zstyle ':vcs_info:git:*' formats ' (%b)'
 setopt PROMPT_SUBST
 PROMPT='%~${vcs_info_msg_0_} %# '
 
-# history
-HISTSIZE=5000 SAVEHIST=5000 HISTFILE=~/.zsh_history
+# history, at Oh My Zsh's sizes
+HISTSIZE=50000 SAVEHIST=10000 HISTFILE=~/.zsh_history
 setopt SHARE_HISTORY HIST_IGNORE_DUPS
 ```
 

@@ -50,9 +50,9 @@ Override it with your own `zstyle` after Oh My Zsh loads.
 
 Completion is not the grey text that appears while you type. That is [zsh-autosuggestions](/blog/zsh-autosuggestions), a plugin that reads history. The two work side by side: Tab completes, the right arrow accepts a suggestion.
 
-## The duplicate compinit in this repository
+## The duplicate compinit this repository removed
 
-The last two lines of [this repository's .zshrc](/#completion):
+Earlier versions of [this repository's .zshrc](/#oh-my-zsh) ended with two more lines:
 
 ```sh
 autoload -Uz compinit
@@ -66,7 +66,7 @@ They run after `source $ZSH/oh-my-zsh.sh`, which has already called `compinit`. 
 .zcompdump-d8788bc27d39-5.9
 ```
 
-The second call also skips the `-i` flag, so it handles insecure folders differently from Oh My Zsh (next section). The fix is to delete those two lines when Oh My Zsh is in use. Keep them only in a setup without Oh My Zsh, where nothing else calls `compinit`.
+The second call also skips the `-i` flag, so it handles insecure folders differently from Oh My Zsh (next section). The fix was to delete those two lines, and the file now leaves `compinit` to Oh My Zsh. Keep such lines only in a setup without Oh My Zsh, where nothing else calls `compinit`. The old `~/.zcompdump` stays behind on machines that loaded the earlier file; it is safe to delete.
 
 ## Insecure directories
 

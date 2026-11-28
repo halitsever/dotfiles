@@ -21,10 +21,10 @@ Personal macOS dotfiles: an Oh My Zsh .zshrc with Homebrew, pnpm, Android SDK, J
 ### What the .zshrc sets up
 
 - **Oh My Zsh** with the `agnoster` theme and the `git` plugin
-- PATH setup for Homebrew (`/opt/homebrew`), Cargo, `~/.local/bin`, pnpm, Android SDK platform tools and Homebrew OpenJDK (`JAVA_HOME`)
-- pyenv, gvm and neofetch load only when they are installed
+- PATH setup for Homebrew (`/opt/homebrew`), Cargo, `~/.local/bin`, pnpm and Android SDK platform tools, plus `JAVA_HOME` from `/usr/libexec/java_home` or Homebrew's OpenJDK on Apple Silicon and Intel
+- pyenv, gvm and fastfetch load only when they are installed
 - Git aliases (`gs`, `ga`, `gc`, `gp`) and shell shortcuts (`cls`, `zshconfig`, `reload`)
-- Shared zsh history (5000 entries, consecutive duplicates skipped) and `compinit` completion
+- Shared zsh history (Oh My Zsh's sizes, consecutive duplicates skipped). Completion comes from Oh My Zsh's own `compinit`
 - CI checks `.zshrc` syntax with `zsh -n` on every push and pull request
 
 <p align="center" >
@@ -40,6 +40,12 @@ git clone https://github.com/halitsever/dotfiles.git ~/dotfiles
 cp ~/.zshrc ~/.zshrc.backup
 ln -sf ~/dotfiles/.zshrc ~/.zshrc
 source ~/.zshrc
+```
+
+Homebrew's `openjdk` is keg-only. The `.zshrc` finds it without help, but `/usr/libexec/java_home` and the system `java` launcher only see it after the symlink step from `brew info openjdk`:
+
+```sh
+sudo ln -sfn "$(brew --prefix)/opt/openjdk/libexec/openjdk.jdk" /Library/Java/JavaVirtualMachines/openjdk.jdk
 ```
 
 <p align="center" href="https://github.com/halitsever/dotfiles/issues">

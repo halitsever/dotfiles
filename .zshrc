@@ -25,9 +25,24 @@ export ANDROID_HOME="$HOME/Library/Android/sdk"
 export ANDROID_SDK_ROOT="$ANDROID_HOME"
 export PATH="$ANDROID_HOME/platform-tools:$PATH"
 
-# java from brew openjdk
-export PATH="/usr/local/opt/openjdk/bin:$PATH"
-export JAVA_HOME=$(/usr/libexec/java_home)
+# java: a JDK registered with macOS first, else brew's keg-only openjdk (Apple Silicon or Intel prefix)
+if jdk=$(/usr/libexec/java_home 2>/dev/null); then
+  export JAVA_HOME="$jdk"
+else
+  for jdk in /opt/homebrew/opt/openjdk /usr/local/opt/openjdk; do
+    if [ -d "$jdk/libexec/openjdk.jdk/Contents/Home" ]; then
+      export JAVA_HOME="$jdk/libexec/openjdk.jdk/Contents/Home"
+      break
+    fi
+  done
+fi
+unset jdk
+if [ -n "$JAVA_HOME" ]; then
+  case ":$PATH:" in
+    *":$JAVA_HOME/bin:"*) ;;
+    *) export PATH="$JAVA_HOME/bin:$PATH" ;;
+  esac
+fi
 
 # only init pyenv if it's actually installed (skips on fresh machines)
 if command -v pyenv >/dev/null 2>&1; then
@@ -47,16 +62,11 @@ alias ga="git add ."
 alias gc="git commit -m"
 alias gp="git push"
 
-# neofetch on startup if available
-if command -v neofetch >/dev/null 2>&1; then
-  neofetch
+# fastfetch on startup if available (Homebrew dropped neofetch in 2026)
+if command -v fastfetch >/dev/null 2>&1; then
+  fastfetch
 fi
 
-HISTSIZE=5000
-SAVEHIST=5000
-HISTFILE=~/.zsh_history
+# history: sizes and ~/.zsh_history come from Oh My Zsh (50000 in memory, 10000 saved)
 setopt HIST_IGNORE_DUPS
 setopt SHARE_HISTORY
-
-autoload -Uz compinit
-compinit

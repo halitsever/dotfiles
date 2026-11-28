@@ -93,7 +93,7 @@ ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 
 One catch is worth knowing. The plugin's documentation says `match_prev_cmd` does not work as expected with options that reorder history, naming `HIST_IGNORE_ALL_DUPS` and `HIST_EXPIRE_DUPS_FIRST`. Oh My Zsh turns on `HIST_EXPIRE_DUPS_FIRST` in its `lib/history.zsh`, so with Oh My Zsh the first two strategies are the safer choice.
 
-Because the default strategy reads history, the size of your history decides how good the guesses are. This `.zshrc` keeps 5000 entries shared across tabs. The [zsh history post](/blog/zsh-history) explains those settings.
+Because the default strategy reads history, the size of your history decides how good the guesses are. This `.zshrc` keeps Oh My Zsh's sizes, 10000 entries saved and shared across tabs. The [zsh history post](/blog/zsh-history) explains those settings.
 
 ## Colour and limits
 

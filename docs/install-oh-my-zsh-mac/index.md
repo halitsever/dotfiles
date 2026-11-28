@@ -64,7 +64,7 @@ Then choose the font in your terminal: Terminal → **Settings** → **Profiles*
 
 ## Step 3 (optional): use this repository's .zshrc
 
-The [annotated .zshrc](/) on this site adds Homebrew, pnpm, Android SDK and Java paths, optional pyenv, gvm and neofetch, git aliases and a 5000-entry shared history. The install steps from the [README](https://github.com/halitsever/dotfiles#install-the-zshrc-on-macos):
+The [annotated .zshrc](/) on this site adds Homebrew, pnpm, Android SDK and Java paths, optional pyenv, gvm and fastfetch, git aliases and a shared history. The install steps from the [README](https://github.com/halitsever/dotfiles#install-the-zshrc-on-macos):
 
 ```sh
 git clone https://github.com/halitsever/dotfiles.git ~/dotfiles
@@ -101,7 +101,8 @@ Open a new window or run `exec zsh`. You should see the theme's prompt, and the 
 | `agnoster` prompt with git branch | Oh My Zsh theme, set in this `.zshrc` |
 | `PATH` for Homebrew, Cargo, pnpm, Android SDK, OpenJDK | this `.zshrc` |
 | `gs`, `ga`, `gc`, `gp`, `reload`, `zshconfig`, `cls` | this `.zshrc`, see [aliases](/aliases) |
-| Shared history, 5000 entries | this `.zshrc` |
+| History sizes (50000 in memory, 10000 saved) | Oh My Zsh |
+| Shared history, consecutive duplicates skipped | this `.zshrc` and Oh My Zsh |
 
 ## Questions
 
