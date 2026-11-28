@@ -60,9 +60,9 @@ export PATH="$JAVA_HOME/bin:$PATH"
 
 `brew --prefix openjdk` prints `/opt/homebrew/opt/openjdk` on Apple Silicon and `/usr/local/opt/openjdk` on Intel, so the same line works on both. It calls `brew` once per shell start, which costs a little time; hard-code the path if that matters to you.
 
-## The mistake in this repository's .zshrc
+## The Java block in this repository's .zshrc
 
-The [Java block](/#java) of the annotated file reads:
+Earlier versions of the [Java block](/#java) read:
 
 ```sh
 # java from brew openjdk
@@ -70,24 +70,34 @@ export PATH="/usr/local/opt/openjdk/bin:$PATH"
 export JAVA_HOME=$(/usr/libexec/java_home)
 ```
 
-Two problems, both still in the file on 28 November 2026:
+That had two problems:
 
-1. `/usr/local/opt/openjdk` is the Intel Homebrew prefix. The rest of the file assumes Apple Silicon (`/opt/homebrew/bin`), where that folder does not exist, so the `PATH` entry does nothing.
-2. `java_home` only finds the Homebrew JDK after the `sudo ln` step above. Without it, the line prints an error at every shell start.
+1. `/usr/local/opt/openjdk` is the Intel Homebrew prefix. The rest of the file assumes Apple Silicon (`/opt/homebrew/bin`), where that folder does not exist, so the `PATH` entry did nothing.
+2. `java_home` only finds the Homebrew JDK after the `sudo ln` step above. Without it, the line printed an error at every shell start.
 
-A fixed version for Apple Silicon:
+The block now asks `java_home` first and falls back to Homebrew's JDK under either prefix:
 
 ```sh
-# java from brew openjdk (keg-only, so add it by hand)
-export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
-export JAVA_HOME="/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home"
+if jdk=$(/usr/libexec/java_home 2>/dev/null); then
+  export JAVA_HOME="$jdk"
+else
+  for jdk in /opt/homebrew/opt/openjdk /usr/local/opt/openjdk; do
+    if [ -d "$jdk/libexec/openjdk.jdk/Contents/Home" ]; then
+      export JAVA_HOME="$jdk/libexec/openjdk.jdk/Contents/Home"
+      break
+    fi
+  done
+fi
+unset jdk
 ```
 
-We could not run these lines on a Mac for this post. The paths come from Homebrew's formula and its documented prefixes. Check them with `ls` before relying on them.
+It then puts `$JAVA_HOME/bin` on `PATH` once, so `java` and `JAVA_HOME` agree. It checks folders instead of calling `brew --prefix`, which keeps `brew` out of every shell start. The `sudo ln` step is still worth running, because tools that call `/usr/libexec/java_home` themselves only see a registered JDK.
+
+We could not run the Mac branches for this post. The Linux run is below, and the Homebrew paths come from the formula and its documented prefixes, so check them with `ls` before relying on them.
 
 ## Linux and shared dotfiles
 
-`/usr/libexec/java_home` exists only on macOS. When we loaded this `.zshrc` in a Linux container, zsh printed `no such file or directory: /usr/libexec/java_home` before the prompt. If you share one file between a Mac and Linux, guard the line:
+`/usr/libexec/java_home` exists only on macOS. When we loaded the old `.zshrc` in a Linux container, zsh printed `no such file or directory: /usr/libexec/java_home` before the prompt. The block above sends that error to `/dev/null` and leaves `JAVA_HOME` as it was when no JDK is found, so the same file loads quietly on Linux. For a single line, guard it:
 
 ```sh
 [ -x /usr/libexec/java_home ] && export JAVA_HOME=$(/usr/libexec/java_home)

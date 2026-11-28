@@ -22,7 +22,8 @@ export const notes: Note[] = [
     title: 'Oh My Zsh, the agnoster theme and one plugin',
     body: `<p><code>ZSH</code> tells Oh My Zsh where it is installed. Everything above the <code>source</code> line is configuration that the framework reads when it loads, so the theme and plugin list have to come first.</p>
 <p><code>agnoster</code> draws the prompt as coloured segments with the current git branch. It needs a Powerline-patched font in the terminal, otherwise the segment separators show up as boxes.</p>
-<p>The plugin list has a single entry, <code>git</code>. It ships with Oh My Zsh and adds git aliases and completion. There are no third-party plugins here, so nothing extra has to be cloned.</p>`,
+<p>The plugin list has a single entry, <code>git</code>. It ships with Oh My Zsh and adds git aliases and completion. There are no third-party plugins here, so nothing extra has to be cloned.</p>
+<p>The <code>source</code> line also starts Tab completion with <code>compinit</code> and sets the history defaults, so the file does not call <code>compinit</code> again. A plugin folder added to <code>fpath</code> has to go above this line to get completions.</p>`,
   },
   {
     id: 'locale',
@@ -35,7 +36,7 @@ export const notes: Note[] = [
     from: '/opt/homebrew/bin',
     title: 'PATH for Homebrew, Cargo and local binaries',
     body: `<p>Each line puts a directory at the front of <code>PATH</code>, so the last line wins when two directories hold a command with the same name.</p>
-<p><code>/opt/homebrew/bin</code> is where Homebrew installs on Apple Silicon Macs. <code>~/.cargo/bin</code> holds binaries installed with Rust's <code>cargo install</code>. <code>~/.local/bin</code> is a common home for tools installed for one user.</p>`,
+<p><code>/opt/homebrew/bin</code> is where Homebrew installs on Apple Silicon Macs. On an Intel Mac Homebrew uses <code>/usr/local/bin</code>, which macOS already puts on <code>PATH</code>, so the line is simply unused there. <code>~/.cargo/bin</code> holds binaries installed with Rust's <code>cargo install</code>. <code>~/.local/bin</code> is a common home for tools installed for one user.</p>`,
   },
   {
     id: 'pnpm',
@@ -55,8 +56,9 @@ export const notes: Note[] = [
     id: 'java',
     from: 'JAVA_HOME',
     title: 'Java',
-    body: `<p><code>/usr/libexec/java_home</code> is a macOS tool that prints the path of the default installed JDK. Build tools such as Gradle read <code>JAVA_HOME</code> to find Java.</p>
-<p>That tool only exists on macOS, so on Linux this line prints an error at every shell start. The <code>PATH</code> line uses <code>/usr/local</code>, the Homebrew prefix on Intel Macs. On Apple Silicon, Homebrew keeps OpenJDK under <code>/opt/homebrew/opt/openjdk</code>.</p>`,
+    body: `<p>Build tools such as Gradle read <code>JAVA_HOME</code> to find Java. <code>/usr/libexec/java_home</code> is a macOS tool that prints the path of the default JDK registered under <code>/Library/Java/JavaVirtualMachines</code>, and it is asked first.</p>
+<p>Homebrew's <code>openjdk</code> is keg-only: it is neither linked into the Homebrew prefix nor registered with macOS. When <code>java_home</code> finds nothing, the block uses that JDK directly, under <code>/opt/homebrew/opt/openjdk</code> on Apple Silicon or <code>/usr/local/opt/openjdk</code> on Intel. To make <code>java_home</code> and the system <code>java</code> launcher see it too, run the symlink step from <code>brew info openjdk</code>: <code>sudo ln -sfn $(brew --prefix)/opt/openjdk/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk.jdk</code>.</p>
+<p><code>$JAVA_HOME/bin</code> then goes on <code>PATH</code> once, so <code>java</code> and <code>JAVA_HOME</code> point at the same JDK. Without any JDK, or on Linux where <code>java_home</code> does not exist, the block prints nothing and leaves an existing <code>JAVA_HOME</code> alone.</p>`,
   },
   {
     id: 'pyenv',
@@ -85,23 +87,17 @@ export const notes: Note[] = [
 <p>These lines come after Oh My Zsh has loaded, so they replace the git plugin's own <code>ga</code>, <code>gc</code> and <code>gp</code>. The <a href="aliases">aliases page</a> lists what each one expands to.</p>`,
   },
   {
-    id: 'neofetch',
-    from: 'neofetch',
-    title: 'neofetch on startup',
-    body: `<p>Prints a system summary with the OS logo each time a terminal opens. It uses the same <code>command -v</code> guard as pyenv, so a Mac without neofetch stays quiet.</p>`,
+    id: 'fastfetch',
+    from: 'fastfetch',
+    title: 'fastfetch on startup',
+    body: `<p>Prints a system summary with the OS logo each time a terminal opens. It uses the same <code>command -v</code> guard as pyenv, so a Mac without fastfetch stays quiet. Earlier versions ran neofetch, which is archived and no longer in Homebrew; see <a href="blog/neofetch-alternatives">neofetch alternatives</a>.</p>`,
   },
   {
     id: 'history',
-    from: 'HISTFILE=',
+    from: 'HIST_IGNORE_DUPS',
     title: 'Shared history',
-    body: `<p>zsh keeps 5000 commands in memory and writes 5000 to <code>~/.zsh_history</code>.</p>
-<p><code>HIST_IGNORE_DUPS</code> skips a command when it repeats the one just before it. <code>SHARE_HISTORY</code> makes every open terminal read and write the same history file as commands run, so a command typed in one tab can be recalled in another.</p>`,
-  },
-  {
-    id: 'completion',
-    from: 'compinit',
-    title: 'Completion',
-    body: `<p><code>compinit</code> starts zsh's completion system, the thing that fills in commands, flags and file names when you press Tab. <code>autoload -Uz</code> loads the function without applying any aliases to it.</p>`,
+    body: `<p>The history sizes come from Oh My Zsh: 50000 commands in memory and 10000 saved to <code>~/.zsh_history</code>. The file used to set both to 5000, which lowered those defaults.</p>
+<p><code>HIST_IGNORE_DUPS</code> skips a command when it repeats the one just before it. <code>SHARE_HISTORY</code> makes every open terminal read and write the same history file as commands run, so a command typed in one tab can be recalled in another. Oh My Zsh turns both on as well; they stay here so the file says what it relies on.</p>`,
   },
 ]
 

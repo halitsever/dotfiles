@@ -84,7 +84,7 @@ Either way, add it to the list:
 plugins=(git zsh-autosuggestions)
 ```
 
-Suggestions come from history, so the 5000-entry shared history this `.zshrc` keeps makes them useful from the first day on a machine. Accept keys, strategies and colours are in the [zsh-autosuggestions guide](/blog/zsh-autosuggestions).
+Suggestions come from history, so the shared history this `.zshrc` keeps (Oh My Zsh's 10000 saved entries) makes them useful from the first day on a machine. Accept keys, strategies and colours are in the [zsh-autosuggestions guide](/blog/zsh-autosuggestions).
 
 ## zsh-syntax-highlighting
 

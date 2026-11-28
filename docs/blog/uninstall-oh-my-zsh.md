@@ -61,7 +61,13 @@ plugins=(git)
 source $ZSH/oh-my-zsh.sh
 ```
 
-Remove those four lines. Everything below them is plain zsh: `PATH`, aliases, history and `compinit` all keep working. You lose the agnoster prompt and the git plugin's aliases (the four git aliases the file defines itself stay). The [zsh vs Oh My Zsh post](/blog/zsh-vs-oh-my-zsh) shows a `vcs_info` prompt that puts the branch name back with a few lines.
+Remove those four lines. Everything below them is plain zsh: `PATH`, aliases and the history options keep working. Oh My Zsh also started completion and set the history sizes, so add those back yourself:
+
+```sh
+HISTSIZE=50000 SAVEHIST=10000 HISTFILE=~/.zsh_history
+autoload -Uz compinit && compinit
+```
+ You lose the agnoster prompt and the git plugin's aliases (the four git aliases the file defines itself stay). The [zsh vs Oh My Zsh post](/blog/zsh-vs-oh-my-zsh) shows a `vcs_info` prompt that puts the branch name back with a few lines.
 
 Then re-link and start a fresh shell:
 

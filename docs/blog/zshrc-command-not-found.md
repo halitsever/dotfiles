@@ -70,14 +70,14 @@ This repository's [.zshrc](/) adds all of them. Note the order: each `export PAT
 
 ### A real example: JAVA_HOME
 
-The file has:
+An earlier version of this repository's file had:
 
 ```sh
 export PATH="/usr/local/opt/openjdk/bin:$PATH"
 export JAVA_HOME=$(/usr/libexec/java_home)
 ```
 
-`/usr/local/opt` is where Homebrew put packages on Intel Macs. On Apple Silicon, Homebrew's OpenJDK is under `/opt/homebrew/opt/openjdk/bin`, so the first line adds a folder that does not exist. `java` may still work if another JDK is installed, which makes this kind of problem easy to miss. And `/usr/libexec/java_home` only finds JDKs registered under `/Library/Java/JavaVirtualMachines`, which Homebrew's openjdk is not until you create the symlink its install notes describe. When `java` goes missing, check both lines.
+`/usr/local/opt` is where Homebrew put packages on Intel Macs. On Apple Silicon, Homebrew's OpenJDK is under `/opt/homebrew/opt/openjdk/bin`, so the first line added a folder that does not exist. `java` may still work if another JDK is installed, which makes this kind of problem easy to miss. And `/usr/libexec/java_home` only finds JDKs registered under `/Library/Java/JavaVirtualMachines`, which Homebrew's openjdk is not until you create the symlink its install notes describe. When `java` goes missing, check both lines. The current file checks both prefixes and derives `PATH` from `JAVA_HOME`, as the [JAVA_HOME post](/blog/set-java-home-mac) shows.
 
 ## 3. Refresh the command cache
 

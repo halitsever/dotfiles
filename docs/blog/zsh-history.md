@@ -22,17 +22,15 @@ From the [zsh parameters manual](https://zsh.sourceforge.io/Doc/Release/Paramete
 - `HISTSIZE`: how many events the shell keeps in memory.
 - `SAVEHIST`: how many events are written to the file.
 
-This repository's [history block](/#history):
+This repository's [history block](/#history) leaves all three to Oh My Zsh and only names the two options it relies on:
 
 ```sh
-HISTSIZE=5000
-SAVEHIST=5000
-HISTFILE=~/.zsh_history
+# history: sizes and ~/.zsh_history come from Oh My Zsh (50000 in memory, 10000 saved)
 setopt HIST_IGNORE_DUPS
 setopt SHARE_HISTORY
 ```
 
-Keep `HISTSIZE` at least as large as `SAVEHIST`. A shell cannot save more events than it holds.
+If you set the sizes yourself, keep `HISTSIZE` at least as large as `SAVEHIST`. A shell cannot save more events than it holds.
 
 ## What Oh My Zsh already set
 
@@ -42,7 +40,7 @@ Oh My Zsh loads `lib/history.zsh` before any of these lines run. On the version 
 - raises `HISTSIZE` to 50000 and `SAVEHIST` to 10000 when they are lower,
 - turns on `extended_history`, `hist_expire_dups_first`, `hist_ignore_dups`, `hist_ignore_space`, `hist_verify` and `share_history`.
 
-Since the repository's lines come later, they win: the final sizes are 5000 and 5000, smaller than Oh My Zsh's defaults. We confirmed this by loading the file with Oh My Zsh in a container: `HISTSIZE=5000 SAVEHIST=5000`, and all six options still on. If you want the larger history, delete the two size lines or set bigger numbers.
+Lines that come later in `.zshrc` win. Earlier versions of this file set `HISTSIZE=5000` and `SAVEHIST=5000` after Oh My Zsh loaded, which shrank its defaults; loading that version with Oh My Zsh in a container showed `HISTSIZE=5000 SAVEHIST=5000`. The size lines are gone now, and the same check now gives `HISTSIZE=50000 SAVEHIST=10000`. To pick other numbers, set both sizes after the `source` line.
 
 ## The options that matter
 

@@ -10,9 +10,10 @@ Halit Sever's personal macOS shell setup: an Oh My Zsh `.zshrc`, symlinked into 
 
 ## Gotchas
 
-- `.zshrc` is macOS-only: `/opt/homebrew`, `~/Library/pnpm`, `~/Library/Android/sdk` and `/usr/libexec/java_home`. On Linux the `JAVA_HOME` line prints an error on every shell start.
-- Optional tools (pyenv, gvm, neofetch) are guarded with `command -v` or `[ -s ... ]`. Guard any new tool the same way so fresh machines still start cleanly.
-- `neofetch` runs during `.zshrc` load, before the history and `compinit` setup, whenever it is installed, so `zsh -i -c exit` prints its banner.
+- `.zshrc` is written for macOS: `/opt/homebrew`, `~/Library/pnpm`, `~/Library/Android/sdk` and `/usr/libexec/java_home`. The Java block falls back quietly when `java_home` is missing, so it also loads on Linux without errors.
+- Optional tools (pyenv, gvm, fastfetch) are guarded with `command -v` or `[ -s ... ]`. Guard any new tool the same way so fresh machines still start cleanly.
+- `fastfetch` runs during `.zshrc` load whenever it is installed, so `zsh -i -c exit` prints its banner.
+- Oh My Zsh runs `compinit` and sets the history sizes. Do not call `compinit` again after the `source` line, and put new `fpath` entries above it.
 - The pnpm block checks `$PATH` before prepending so `reload` does not duplicate entries. Follow that pattern for new PATH entries.
 - There is no install script. The README documents the clone and `ln -sf` steps, so update it when files are added.
 - `.vscode/settings.json` is an empty `{}`.

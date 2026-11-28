@@ -12,7 +12,7 @@ faq: [{"q": "Is neofetch discontinued?", "a": "The neofetch repository on GitHub
 
 <p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
 
-<p class="lead">This repository's .zshrc runs neofetch every time a terminal opens, if neofetch is installed. On a new Mac in late 2026 it usually is not, because neofetch has stopped moving: the GitHub repository is archived and Homebrew has dropped it. Here is what changed and what the common replacements are.</p>
+<p class="lead">This repository's .zshrc used to run neofetch every time a terminal opened, if neofetch was installed. On a new Mac in late 2026 it usually is not, because neofetch has stopped moving: the GitHub repository is archived and Homebrew has dropped it. Here is what changed, what the common replacements are, and why the file now runs fastfetch.</p>
 
 ## What happened to neofetch
 
@@ -24,7 +24,7 @@ Three facts, checked on 28 November 2026:
 
 ## What the .zshrc does with it
 
-The block at the [neofetch line](/#neofetch) of the annotated file:
+Earlier versions of the annotated file had this block:
 
 ```sh
 # neofetch on startup if available
@@ -78,11 +78,11 @@ if command -v fastfetch >/dev/null 2>&1; then
 fi
 ```
 
-Reload with `exec zsh` (see [How to reload .zshrc](/blog/reload-zshrc)). Keep the guard. The file is shared between machines, and a Mac without fastfetch should still open a clean prompt.
+Reload with `exec zsh` (see [How to reload .zshrc](/blog/reload-zshrc)). Keep the guard. The file is shared between machines, and a Mac without fastfetch should still open a clean prompt. This repository's [fastfetch block](/#fastfetch) is that change.
 
 ## Or drop the banner
 
-The banner runs on every new tab and split. The repository's AGENTS.md notes another side effect: neofetch runs during `.zshrc` load, before history and completion are set up, so `zsh -i -c exit` prints the banner too. If you script against an interactive shell or measure startup time with `time zsh -i -c exit`, the banner is noise. Many people keep fastfetch as a command they run by hand and leave it out of `.zshrc` altogether.
+The banner runs on every new tab and split. The repository's AGENTS.md notes another side effect: the banner runs during `.zshrc` load, so `zsh -i -c exit` prints it too. If you script against an interactive shell or measure startup time with `time zsh -i -c exit`, the banner is noise. Many people keep fastfetch as a command they run by hand and leave it out of `.zshrc` altogether.
 
 ## Where to put it if you keep it
 
