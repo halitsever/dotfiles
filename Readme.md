@@ -1,7 +1,5 @@
 <p align="center" class="logo-section">
-<img src="/icon.svg" height="80" width="80" alt="Dotfiles icon"/>
-</br>
-<img src="https://halitsever-api.vercel.app/api/repo-title?title=Dotfiles">
+<img src="assets/readme-banner.webp" width="100%" alt="macOS dotfiles with a ready .zshrc"/>
 
 <p align="center">
 Personal macOS dotfiles: an Oh My Zsh .zshrc with Homebrew, pnpm, Android SDK, Java, pyenv and gvm setup plus git aliases.<br>
