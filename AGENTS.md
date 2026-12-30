@@ -29,4 +29,4 @@ Halit Sever's personal macOS shell setup: an Oh My Zsh `.zshrc`, symlinked into 
 - Commit subjects in conventional-commit style, English, subject line only, no body or trailer.
 - Work on a branch and open a PR. The owner merges.
 - No emoji in new text. Comments in `.zshrc` are short, one line, and explain why.
-- The README follows the owner's template. Every image from `halitsever-api.vercel.app` stays byte-for-byte, except the `title=` value of `api/repo-title` and the issue wrapper link.
+- The README follows the owner's template. Every image from `halitsever-api.vercel.app` stays byte-for-byte, except the issue wrapper link. `assets/readme-banner.webp` replaces the template's icon and `api/repo-title` image, so don't add them back.
